@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAVALAN-AI — Agentic AI Cybercrime Investigation Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">KAVALAN-AI</div>
+          <div class="brand-sub">TNCCW • Multi-Agent OS</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Command Center</span>
+        </button>
+        <button class="nav-item" data-view="intake">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>New Case Intake</span>
+        </button>
+        <button class="nav-item" data-view="case">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Case Investigation</span>
+        </button>
+        <button class="nav-item" data-view="graph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><line x1="7.2" y1="7.2" x2="10.8" y2="15.8"/><line x1="16.8" y1="7.2" x2="13.2" y2="15.8"/><line x1="7.5" y1="6" x2="16.5" y2="6"/></svg>
+          <span>Syndicate Graph</span>
+        </button>
+        <button class="nav-item" data-view="approvals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>HITL Approvals</span>
+          <span class="nav-pill" id="navPendingBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 11h8M12 7v8"/></svg>
+          <span>Forensics & Audit</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-dot-row">
+            <span class="pulse-dot"></span>
+            <span id="engineModeLabel">6 Agents Active</span>
+          </div>
+          <div class="status-meta" id="engineModelLabel">Local Deterministic Engine</div>
+          <div class="status-meta audit-ok" id="sidebarAuditStatus">Audit Chain: Verifying...</div>
+        </div>
+        <button class="btn-ghost-sm" id="btnResetDemo" title="Reset synthetic demo data">Reset Demo DB</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Command Center</h1>
+          <p id="pageSubtitle">Tamil Nadu Police Hackathon 2026 — Cyber Crime Wing Autonomous Investigation Prototype</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="synthetic-badge" title="All accounts, IPs, and phones are fictional placeholders">
+            SYNTHETIC DEMO DATA
+          </div>
+          <button class="btn-copilot" id="btnToggleCopilot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            AI Copilot
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <!-- VIEW 1: COMMAND CENTER -->
+        <section id="view-dashboard" class="view active">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Syndicate Hub Alerts (Cross-District)</h3>
+                <button class="btn-link" data-goto="graph">Open Full Graph →</button>
+              </div>
+              <div id="syndicateAlertsList" class="stack-sm"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Case Distribution & Tamil Nadu Units</h3>
+                <span class="badge badge-info">BNS / BNSS / BSA 2023</span>
+              </div>
+              <div id="distributionCharts" class="charts-grid"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Priority Cybercrime Case Queue</h3>
+              <button class="btn-primary-sm" data-goto="intake">+ Ingest New Complaint</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Case ID</th>
+                    <th>Title & District</th>
+                    <th>Crime Type</th>
+                    <th>Severity</th>
+                    <th>Loss (INR)</th>
+                    <th>IoCs / Evid.</th>
+                    <th>Notices</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="caseQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: NEW CASE INTAKE -->
+        <section id="view-intake" class="view">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Ingest Cybercrime Complaint (English / Tamil / Tanglish)</h3>
+                <p class="muted">Submitting launches all 6 autonomous agents with live SSE reasoning trace streaming.</p>
+              </div>
+              <div class="preset-bar">
+                <span class="muted small">Try Demo:</span>
+                <button class="btn-chip" id="presetGoldenUpi">Golden Hour UPI</button>
+                <button class="btn-chip" id="presetTanglish">Tanglish Scam</button>
+                <button class="btn-chip" id="presetPhishing">Phishing + SMTP</button>
+              </div>
+            </div>
+
+            <form id="intakeForm" class="form-grid">
+              <div class="form-field">
+                <label>Case Title</label>
+                <input type="text" id="inTitle" placeholder="e.g., Fake Stock App UPI Fraud — Tambaram" required />
+              </div>
+              <div class="form-field">
+                <label>District / Cyber Crime Unit</label>
+                <select id="inDistrict">
+                  <option>Chennai</option>
+                  <option>Coimbatore</option>
+                  <option>Madurai</option>
+                  <option>Trichy</option>
+                  <option>Salem</option>
+                  <option>Tirunelveli</option>
+                  <option>Vellore</option>
+                  <option>Erode</option>
+                  <option>Thanjavur</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Estimated Loss (INR)</label>
+                <input type="number" id="inLoss" min="0" step="100" placeholder="Auto-extracted if blank" />
+              </div>
+              <div class="form-field">
+                <label>Reporting Channel</label>
+                <select id="inChannel">
+                  <option>1930 Helpline / NCRP</option>
+                  <option>District Cyber Crime Station</option>
+                  <option>Citizen Portal</option>
+                  <option>Bank Fraud Cell Escalation</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label>Complaint Narrative (supports English, தமிழ், or Tanglish)</label>
+                <textarea id="inNarrative" rows="5" required placeholder="Paste complaint text, SMS, WhatsApp messages, UTRs, UPI IDs, phone numbers, URLs..."></textarea>
+              </div>
+              <div class="form-field">
+                <label>Suspicious URLs (one per line, optional)</label>
+                <textarea id="inUrls" rows="3" placeholder="http://fake-kyc-update.xyz/login"></textarea>
+              </div>
+              <div class="form-field">
+                <label>Raw Email Headers (optional — SPF/DKIM/DMARC check)</label>
+                <textarea id="inHeaders" rows="3" placeholder="From: alert@spoofed.xyz&#10;Reply-To: hacker@demo.top&#10;Authentication-Results: spf=fail; dmarc=fail"></textarea>
+              </div>
+              <div class="form-field full">
+                <label>Structured Transaction Trail JSON (optional — enables multi-hop mule graph)</label>
+                <textarea id="inTxs" rows="3" class="mono" placeholder='[{"tx_ref":"UTR12345678","hop_layer":1,"from_account":"VICTIM","to_account":"kavin.ent@okaxis","amount":120000,"rail":"UPI","bank_or_vasp":"Axis Bank","timestamp":"2026-12-20T05:00:00Z"}]'></textarea>
+              </div>
+              <div class="form-field full row-between">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="inGoldenHour" />
+                  <span>Mark as <strong>Golden Hour</strong> (reported within ~2 hours — prioritize 1930 lien freeze)</span>
+                </label>
+                <button type="submit" class="btn-primary" id="btnSubmitCase">
+                  Launch 6-Agent Investigation →
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CASE INVESTIGATION STUDIO -->
+        <section id="view-case" class="view">
+          <div class="case-selector-bar">
+            <select id="caseSelectDropdown" class="select-dark"></select>
+            <button class="btn-primary-sm" id="btnRerunStream">
+              ▶ Re-Run Live Agent Stream
+            </button>
+          </div>
+
+          <div id="caseHero" class="panel case-hero"></div>
+
+          <div class="subtab-bar">
+            <button class="subtab active" data-subtab="trace">Live Agent Trace</button>
+            <button class="subtab" data-subtab="money">Money Trail Graph</button>
+            <button class="subtab" data-subtab="entities">IoCs & Syndicate Links</button>
+            <button class="subtab" data-subtab="forensics">Forensics & BSA Sec 63</button>
+            <button class="subtab" data-subtab="legal">Legal & Notices</button>
+          </div>
+
+          <div id="subtab-trace" class="subtab-panel active">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Supervisor & Multi-Agent Reasoning Timeline</h3>
+                <span id="streamStatusPill" class="badge badge-success">READY</span>
+              </div>
+              <div class="agent-pipeline-bar" id="agentPipelineBar"></div>
+              <div id="traceTimeline" class="trace-list"></div>
+            </div>
+          </div>
+
+          <div id="subtab-money" class="subtab-panel">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Multi-Hop Money Trail & Mule Account Freeze Map</h3>
+                <span id="moneyPatternBadges"></span>
+              </div>
+              <div id="moneyFlowContainer"></div>
+            </div>
+          </div>
+
+          <div id="subtab-entities" class="subtab-panel">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header"><h3>Cross-Case Syndicate Pivots</h3></div>
+                <div id="caseLinkedList"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h3>Extracted Indicators of Compromise (IoCs)</h3></div>
+                <div id="caseEntitiesList" class="table-wrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="subtab-forensics" class="subtab-panel">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header"><h3>URL Phishing Heuristics</h3></div>
+                <div id="caseUrlReports"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h3>SMTP Header Spoofing Check</h3></div>
+                <div id="caseEmailReport"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Sealed Evidence Vault (SHA-256 Chain of Custody)</h3>
+                <span class="badge badge-success">BSA 2023 SEC 63 READY</span>
+              </div>
+              <div id="caseEvidenceTable" class="table-wrap"></div>
+            </div>
+          </div>
+
+          <div id="subtab-legal" class="subtab-panel">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header"><h3>Applicable Statutes (BNS / IT Act / BNSS / BSA)</h3></div>
+                <div id="caseLegalList" class="stack-sm"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h3>Recommended Investigation Checklist</h3></div>
+                <div id="caseChecklist" class="stack-sm"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Generated Legal Notices & Certificates (HITL Queue)</h3>
+                <button class="btn-link" data-goto="approvals">Open Approval Queue →</button>
+              </div>
+              <div id="caseNoticesList" class="stack-sm"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SYNDICATE GRAPH -->
+        <section id="view-graph" class="view">
+          <div class="panel graph-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Cross-Case Cybercrime Syndicate Correlation Graph</h3>
+                <p class="muted small">Drag nodes to inspect. Glowing red/amber rings mark shared mule hubs linking multiple TN districts. Double-click any Case node to open it.</p>
+              </div>
+              <div class="graph-controls">
+                <label class="checkbox-row small">
+                  <input type="checkbox" id="chkHubsOnly" />
+                  <span>Show Syndicate Hubs Only</span>
+                </label>
+                <button class="btn-ghost-sm" id="btnRelayoutGraph">Re-Layout</button>
+              </div>
+            </div>
+            <div class="graph-legend">
+              <span><i class="dot dot-case"></i> Case (FIR/NCRP)</span>
+              <span><i class="dot dot-upi"></i> UPI / Bank Account</span>
+              <span><i class="dot dot-crypto"></i> Crypto Wallet</span>
+              <span><i class="dot dot-phone"></i> Phone / Telegram</span>
+              <span><i class="dot dot-net"></i> IP / URL / Domain</span>
+              <span><i class="dot dot-hub"></i> Shared Syndicate Hub</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="syndicateCanvas"></canvas>
+              <div id="graphTooltip" class="graph-tooltip hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: HITL APPROVALS -->
+        <section id="view-approvals" class="view">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Human-in-the-Loop (HITL) Officer Approval Queue</h3>
+                <p class="muted small">AI drafts legal notices — sworn investigating officers verify, sign, approve, or reject before dispatch.</p>
+              </div>
+              <div class="officer-bar">
+                <label class="small muted">Signing Officer:</label>
+                <input type="text" id="officerNameInput" value="Insp. Kavitha S. (TNCCW)" class="input-sm" />
+                <select id="noticeStatusFilter" class="select-sm">
+                  <option value="">All Notices</option>
+                  <option value="PENDING_APPROVAL">Pending Only</option>
+                  <option value="APPROVED">Approved</option>
+                  <option value="REJECTED">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div id="approvalsList" class="stack-md"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: FORENSICS LAB & AUDIT -->
+        <section id="view-lab" class="view">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header"><h3>Live URL Phishing Analyzer</h3></div>
+              <div class="form-field">
+                <label>Inspect Suspicious URL</label>
+                <div class="inline-form">
+                  <input type="text" id="labUrlInput" value="http://tneb-ebill-kyc-update.xyz/pay/update.apk" />
+                  <button class="btn-primary-sm" id="btnScanUrl">Scan URL</button>
+                </div>
+              </div>
+              <div id="labUrlResult" class="mt-12"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><h3>Live SMTP Email Header Analyzer</h3></div>
+              <div class="form-field">
+                <label>Paste Raw Email Headers</label>
+                <textarea id="labEmailInput" rows="4">From: SBI Security <alert@sbi-yono-verify.xyz>
+Reply-To: collect@fast-cash.click
+Return-Path: <bounce@spoof-relay.top>
+Authentication-Results: mx.tn.local; spf=fail; dkim=fail; dmarc=fail
+X-Originating-IP: 198.51.100.42</textarea>
+                <button class="btn-primary-sm mt-8" id="btnScanEmail">Analyze Headers</button>
+              </div>
+              <div id="labEmailResult" class="mt-12"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Tamper-Evident Hash-Chained Audit Ledger</h3>
+                <p class="muted small">Every AI action and officer decision is cryptographically linked using SHA-256 prev_hash chaining.</p>
+              </div>
+              <span id="auditVerifyBadge" class="badge badge-success">CHECKING...</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time (UTC)</th>
+                    <th>Case</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                    <th>Chain Hash (SHA-256)</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-out Copilot Drawer -->
+  <aside id="copilotDrawer" class="copilot-drawer">
+    <div class="copilot-header">
+      <div>
+        <h4>KAVALAN Investigator Copilot</h4>
+        <span class="muted small" id="copilotEngineTag">Grounded on Live SQLite DB</span>
+      </div>
+      <button class="btn-icon" id="btnCloseCopilot">✕</button>
+    </div>
+    <div class="copilot-prompts">
+      <button class="btn-chip" data-q="Show all syndicate clusters linking districts">Syndicate clusters</button>
+      <button class="btn-chip" data-q="Which cases are Golden Hour urgent?">Golden Hour queue</button>
+      <button class="btn-chip" data-q="What BNS, BNSS, and BSA sections apply?">Applicable laws</button>
+    </div>
+    <div id="copilotMessages" class="copilot-messages">
+      <div class="chat-msg bot">
+        Welcome, Officer. Ask me about cross-district syndicate links, Golden Hour freeze priorities, applicable BNS/BNSS/BSA 2023 sections, or the currently open case.
+      </div>
+    </div>
+    <form id="copilotForm" class="copilot-input">
+      <input type="text" id="copilotInput" placeholder="Ask about cases, mule accounts, laws..." required />
+      <button type="submit" class="btn-primary-sm">Ask</button>
+    </form>
+  </aside>
+
+  <!-- Printable Notice Modal -->
+  <div id="noticeModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Legal Notice</h3>
+        <div class="row-gap">
+          <button class="btn-ghost-sm" id="btnCopyNotice">Copy Text</button>
+          <button class="btn-primary-sm" id="btnPrintNotice">Print / PDF</button>
+          <button class="btn-icon" id="btnCloseModal">✕</button>
+        </div>
+      </div>
+      <pre id="modalBody" class="notice-pre"></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

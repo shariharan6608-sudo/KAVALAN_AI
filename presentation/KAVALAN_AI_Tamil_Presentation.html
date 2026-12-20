@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <title>KAVALAN-AI — TN Police Hackathon 2026 (தமிழ் Presentation)</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nirmala UI", "Latha", "Segoe UI", sans-serif;
+      background: #020612;
+      color: #eef4ff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 90%, rgba(245, 158, 11, 0.10), transparent 34%),
+        linear-gradient(145deg, #060d1f 0%, #0b1630 55%, #071022 100%);
+      padding: 0.48in 0.58in 0.42in;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Decorative subtle grid */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+
+    .slide-top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 45%, #f59e0b 100%);
+    }
+
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .header h2 {
+      font-size: 27px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      white-space: nowrap;
+    }
+
+    .pill-cyan {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #93a4c3;
+    }
+
+    .speaker-note {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid #38bdf8;
+      padding: 7px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 11.5px;
+      color: #dbeafe;
+      line-height: 1.45;
+    }
+
+    .speaker-note strong { color: #fcd34d; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .card {
+      background: rgba(16, 26, 48, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+
+    .card.cyan { border-top: 3px solid #38bdf8; }
+    .card.amber { border-top: 3px solid #f59e0b; }
+    .card.emerald { border-top: 3px solid #10b981; }
+    .card.red { border-top: 3px solid #ef4444; }
+    .card.purple { border-top: 3px solid #a78bfa; }
+
+    .card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 7px;
+      line-height: 1.3;
+    }
+
+    .card p, .card li {
+      font-size: 12.6px;
+      color: #d6e2f5;
+      line-height: 1.52;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mono {
+      font-family: "Consolas", "Cascadia Code", monospace;
+      font-size: 11.5px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
+    .b-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .b-cyan { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+
+    /* Stat Box */
+    .stat-box {
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.14), rgba(16, 26, 48, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 28px; font-weight: 800; color: #38bdf8; }
+    .stat-box .lbl { font-size: 12px; color: #e2e8f0; margin-top: 3px; font-weight: 600; }
+    .stat-box.gold { background: linear-gradient(160deg, rgba(245, 158, 11, 0.16), rgba(16, 26, 48, 0.92)); border-color: rgba(245, 158, 11, 0.4); }
+    .stat-box.gold .num { color: #fbbf24; }
+    .stat-box.green { background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), rgba(16, 26, 48, 0.92)); border-color: rgba(16, 185, 129, 0.4); }
+    .stat-box.green .num { color: #34d399; }
+    .stat-box.red { background: linear-gradient(160deg, rgba(239, 68, 68, 0.16), rgba(16, 26, 48, 0.92)); border-color: rgba(239, 68, 68, 0.4); }
+    .stat-box.red .num { color: #f87171; }
+
+    /* Table */
+    table.styled {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+    }
+    table.styled th {
+      background: rgba(14, 165, 233, 0.18);
+      color: #e0f2fe;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 700;
+    }
+    table.styled td {
+      padding: 8.5px 11px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      color: #dbeafe;
+      vertical-align: top;
+    }
+    table.styled tr:nth-child(even) td { background: rgba(16, 26, 48, 0.55); }
+    table.styled td.good { color: #6ee7b7; font-weight: 700; }
+    table.styled td.bad { color: #fca5a5; }
+
+    /* Title Slide */
+    .title-slide {
+      justify-content: center;
+      padding: 0.7in 0.8in;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.24), transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(245, 158, 11, 0.16), transparent 36%),
+        linear-gradient(135deg, #040915 0%, #0b1938 60%, #07122a 100%);
+    }
+    .title-wrap {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.55fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .event-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .title-main {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 60%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .title-ta {
+      font-size: 25px;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.38;
+      margin-bottom: 14px;
+    }
+    .title-sub {
+      font-size: 15px;
+      color: #93c5fd;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, max-content);
+      gap: 10px;
+    }
+    .meta-chip {
+      background: rgba(16, 26, 48, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .meta-chip strong { color: #38bdf8; display: block; font-size: 10.5px; text-transform: uppercase; margin-bottom: 2px; }
+
+    .shield-box {
+      background: rgba(12, 24, 48, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 0 42px rgba(14, 165, 233, 0.2);
+    }
+    .shield-box h4 { color: #fcd34d; font-size: 16px; margin: 12px 0 6px; }
+    .shield-box p { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+    .agent-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .agent-mini {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 10.8px;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    /* Step Flow */
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .step-card {
+      background: rgba(16, 26, 48, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; font-weight: 800; font-size: 13px;
+      display: grid; place-items: center;
+      margin-bottom: 8px;
+    }
+    .step-card h4 { font-size: 13.5px; color: #fcd34d; margin-bottom: 5px; }
+    .step-card p { font-size: 11.7px; color: #d6e2f5; line-height: 1.48; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SLIDE 1: TITLE ================= -->
+  <section class="slide title-slide">
+    <div class="slide-top-bar"></div>
+    <div class="title-wrap">
+      <div>
+        <div class="event-badge">TN POLICE HACKATHON 2026 • CYBER CRIME WING</div>
+        <div class="title-main">KAVALAN-AI</div>
+        <div class="title-ta">காவலன்-AI: சைபர் குற்ற விசாரணைக்கான<br/>தன்னாட்சி பல-முகவர் செயற்கை நுண்ணறிவு தளம்</div>
+        <div class="title-sub">
+          Autonomous Multi-Agent Cybercrime Investigation &amp; Evidence Intelligence Platform<br/>
+          <strong>தலைப்பு 1:</strong> Agentic AI for Cybercrime Investigation
+        </div>
+        <div class="meta-strip">
+          <div class="meta-chip"><strong>சுருக்க சமர்ப்பிப்பு கடைசி நாள்</strong>27 டிசம்பர் 2026</div>
+          <div class="meta-chip"><strong>நிகழ்வு நாள்</strong>29 ஜனவரி 2027</div>
+          <div class="meta-chip"><strong>சட்ட இணக்கம்</strong>BNS • BNSS • BSA 2023</div>
+          <div class="meta-chip"><strong>பரிசுத் தொகை (முதல் பரிசு)</strong>₹1,00,000</div>
+        </div>
+      </div>
+
+      <div class="shield-box">
+        <svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6">
+          <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" fill="rgba(56,189,248,0.16)"/>
+          <path d="M9 12l2 2 4-4" stroke="#fbbf24" stroke-width="2.2"/>
+        </svg>
+        <h4>6 சிறப்பு AI முகவர்கள் + மனித ஒப்புதல் (HITL)</h4>
+        <p>புகார் வந்த 10 வினாடிகளுக்குள் முழுமையான விசாரணை பகுப்பாய்வு மற்றும் சட்ட நோட்டீஸ் வரைவு!</p>
+        <div class="agent-mini-grid">
+          <div class="agent-mini">1. Triage Agent</div>
+          <div class="agent-mini">2. OSINT Graph</div>
+          <div class="agent-mini">3. Money Trail</div>
+          <div class="agent-mini">4. Forensics SHA</div>
+          <div class="agent-mini">5. Legal BNS/BSA</div>
+          <div class="agent-mini">6. Notice Draft</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2: PROBLEM STATEMENT ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 02 • PROBLEM STATEMENT</div>
+        <h2>தற்போதைய சைபர் குற்ற விசாரணையின் முக்கிய சவால்கள்</h2>
+      </div>
+      <span class="pill-tag">ஏன் இந்த திட்டம் அவசியம்?</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card red">
+          <h3>1. Golden Hour தாமதம்</h3>
+          <p>சைபர் மோசடி நடந்த முதல் <strong>1–2 மணி நேரம் (Golden Hour)</strong> மிகவும் முக்கியம். கையால் புகார் படித்து UPI / Bank account freeze செய்ய தாமதமானால், பணம் <span class="mono">Crypto P2P</span> வழியாக வெளியேறி விடும்.</p>
+        </div>
+        <div class="card amber">
+          <h3>2. தமிழ் / Tanglish புகார்கள்</h3>
+          <p>பொதுமக்கள் ஆங்கிலம் மட்டுமல்லாமல் <strong>தமிழ் மற்றும் Tanglish</strong> மொழியில் (எ.கா: <em>"panam poiduchu, emathitanga"</em>) புகார் அனுப்புகிறார்கள். பாரம்பரிய மென்பொருட்களால் இவற்றைப் புரிந்துகொள்ள முடிவதில்லை.</p>
+        </div>
+        <div class="card purple">
+          <h3>3. சிதறியுள்ள தடயங்கள் (IoCs)</h3>
+          <p>UPI ID, வங்கி கணக்கு எண், IFSC, UTR, தொலைபேசி எண், Phishing URL, Email Header, IP Address போன்றவை நீண்ட உரைகளுக்குள் சிதறி கிடக்கின்றன; கையால் பிரித்தெடுக்க <strong>மணி நேரங்கள்</strong> ஆகின்றன.</p>
+        </div>
+        <div class="card cyan">
+          <h3>4. மாவட்டங்களுக்கு இடையிலான Syndicate</h3>
+          <p>சென்னை, கோவை, மதுரை, திருச்சி, சேலம் போன்ற மாவட்டங்களில் பதிவாகும் தனித்தனி புகார்கள், உண்மையில் <strong>ஒரே Mule Account / ஒரே குற்றக் கும்பலுடன்</strong> தொடர்புடையவை என்பதைக் கண்டறிய முடிவதில்லை.</p>
+        </div>
+        <div class="card emerald">
+          <h3>5. புதிய சட்டங்கள் (2023 Framework)</h3>
+          <p>பழைய IPC/CrPC/65B சட்டங்களுக்குப் பதிலாக <strong>BNS 2023, BNSS 2023, BSA 2023</strong> அமலுக்கு வந்துள்ளன. ஒவ்வொரு வழக்கிற்கும் சரியான பிரிவைத் தேடி நோட்டீஸ் தயாரிப்பது சவாலானது.</p>
+        </div>
+        <div class="card amber">
+          <h3>6. நீதிமன்ற சாட்சிய பாதுகாப்பின்மை</h3>
+          <p>Screenshot, Email Header, Bank Log போன்ற டிஜிட்டல் ஆதாரங்களுக்கு <strong>SHA-256 Hash</strong> மற்றும் <strong>Section 63 BSA சான்றிதழ்</strong> இல்லையெனில் நீதிமன்றத்தில் ஆதார மதிப்பு குறையும்.</p>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு (Judge Explanation):</strong> "சார், இன்று ஒரு சைபர் குற்ற புகார் வந்தவுடன் போலிசார் UPI, phone number, email header, law sections எல்லாம் manual-ஆக தேடி 2–3 மணி நேரம் செலவழிக்கிறார்கள். அந்த நேரத்திற்குள் மோசடிக் கும்பல் பணத்தை அடுத்தடுத்த mule accounts-க்கு மாற்றி விடுகிறார்கள். இதைத் தடுக்கவே நாங்கள் KAVALAN-AI உருவாக்கினோம்."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 2 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 3: OUR SOLUTION ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 03 • PROPOSED SOLUTION</div>
+        <h2>எங்கள் தீர்வு: KAVALAN-AI (பல-முகவர் AI விசாரணை மையம்)</h2>
+      </div>
+      <span class="pill-tag pill-cyan">Agentic AI + HITL</span>
+    </div>
+    <div class="body">
+      <div class="grid-4">
+        <div class="stat-box"><div class="num">6</div><div class="lbl">சிறப்பு தன்னாட்சி AI முகவர்கள்</div></div>
+        <div class="stat-box gold"><div class="num">&lt; 10 வினாடி</div><div class="lbl">முழு Draft தயாரிக்கும் நேரம்</div></div>
+        <div class="stat-box green"><div class="num">100%</div><div class="lbl">Offline பாதுகாப்பாக இயங்கும்</div></div>
+        <div class="stat-box red"><div class="num">HITL</div><div class="lbl">அதிகாரி ஒப்புதல் கட்டாயம்</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card cyan">
+          <h3>சாதாரண Chatbot vs எங்கள் Agentic AI</h3>
+          <ul>
+            <li><strong>சாதாரண Chatbot:</strong> கேள்விக்கு உரை (text) பதிலை மட்டுமே கொடுக்கும்; தரவுத்தளம் அல்லது தடயவியல் கருவிகளைப் பயன்படுத்தாது.</li>
+            <li><strong>KAVALAN-AI (Agentic AI):</strong> ஒரு <strong>Supervisor Orchestrator</strong> தலைமையில் 6 முகவர்கள் தாமாகவே கருவிகளை (Tools) இயக்கி, DB தேடி, Hash கணக்கிட்டு, சட்டப் பிரிவுகளைப் பொருத்தி, Notice Draft உருவாக்கும்!</li>
+            <li>ஒவ்வொரு முகவரின் முடிவும் <strong>Live SSE Stream</strong> வழியே வெளிப்படையாகத் (Explainable AI) தெரியும்.</li>
+          </ul>
+        </div>
+        <div class="card emerald">
+          <h3>அதிகாரிக்கு கிடைக்கும் உடனடி வெளியீடுகள் (Outputs)</h3>
+          <ul>
+            <li><strong>முன்னுரிமை மதிப்பீடு:</strong> Crime Type + Severity + Golden Hour Alert</li>
+            <li><strong>Syndicate இணைப்பு:</strong> பிற மாவட்ட வழக்குகளுடன் உள்ள தொடர்பு வரைபடம்</li>
+            <li><strong>Money Trail Map:</strong> Freeze செய்ய வேண்டிய Layer 1 &amp; Layer 2 Mule கணக்குகள்</li>
+            <li><strong>Sealed Evidence Vault:</strong> SHA-256 Digest + Section 63 BSA தயார்நிலை</li>
+            <li><strong>சட்ட நோட்டீஸ் வரைவுகள்:</strong> Bank Freeze (<span class="mono">Sec 94/106 BNSS</span>), Telecom CDR/IPDR, BSA Certificate</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "இது வெறும் LLM wrapper அல்ல. பல AI முகவர்கள் ஒரு குழுவாகச் செயல்பட்டு, புலனாய்வு அதிகாரிக்குத் தேவையான முழு ஆதாரக் கோப்பையும் நொடிகளில் தயார் செய்து கொடுக்கும் — ஆனால் இறுதி முடிவு மற்றும் கையொப்பம் எப்போதும் காவல்துறை அதிகாரியிடமே (Human-in-the-Loop) இருக்கும்."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 3 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 4: ARCHITECTURE ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 04 • SYSTEM ARCHITECTURE</div>
+        <h2>KAVALAN-AI பல-முகவர் கட்டமைப்பு &amp; பணிப்பாய்வு</h2>
+      </div>
+      <span class="pill-tag pill-cyan">Supervisor-Worker Pattern</span>
+    </div>
+    <div class="body">
+      <div class="card" style="padding: 18px 14px; background: rgba(7, 13, 28, 0.92);">
+        <svg viewBox="0 0 1160 355" width="100%" height="340" xmlns="http://www.w3.org/2000/svg" font-family="Nirmala UI, Segoe UI, sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+
+          <!-- Input Box -->
+          <rect x="18" y="105" width="180" height="115" rx="14" fill="#102140" stroke="#38bdf8" stroke-width="2"/>
+          <text x="108" y="138" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">புகார் உள்ளீடு</text>
+          <text x="108" y="160" text-anchor="middle" fill="#f8fafc" font-size="12">EN / தமிழ் / Tanglish</text>
+          <text x="108" y="180" text-anchor="middle" fill="#93a4c3" font-size="11">FIR • SMS • WhatsApp</text>
+          <text x="108" y="197" text-anchor="middle" fill="#93a4c3" font-size="11">URL • Email • UTR JSON</text>
+
+          <!-- Arrow Input -> Orchestrator -->
+          <line x1="198" y1="162" x2="242" y2="162" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Supervisor Orchestrator -->
+          <rect x="248" y="15" width="625" height="62" rx="12" fill="rgba(14,165,233,0.16)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="560" y="40" text-anchor="middle" fill="#ffffff" font-size="14.5" font-weight="800">Supervisor Orchestrator (Live SSE Event Streaming)</text>
+          <text x="560" y="61" text-anchor="middle" fill="#7dd3fc" font-size="9.6">6 முகவர்களை வரிசையாக இயக்கி, Confidence &amp; Tool Output-ஐ நேரலையில் பதிவு செய்கிறது</text>
+
+          <!-- 6 Agents Grid -->
+          <!-- Agent 1 -->
+          <rect x="248" y="102" width="195" height="82" rx="11" fill="#101a30" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="345" y="126" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">1. Intake &amp; Triage Agent</text>
+          <text x="345" y="146" text-anchor="middle" fill="#e2e8f0" font-size="11">வகைபாடு • Golden Hour</text>
+          <text x="345" y="164" text-anchor="middle" fill="#93a4c3" font-size="10.5">UPI / Phone / URL / IP பிரிப்பு</text>
+
+          <!-- Agent 2 -->
+          <rect x="463" y="102" width="195" height="82" rx="11" fill="#101a30" stroke="#a78bfa" stroke-width="1.6"/>
+          <text x="560" y="126" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="700">2. OSINT &amp; Correlation</text>
+          <text x="560" y="146" text-anchor="middle" fill="#e2e8f0" font-size="11">Threat Intel + Cross-Case</text>
+          <text x="560" y="164" text-anchor="middle" fill="#93a4c3" font-size="10.5">Syndicate Hub கண்டறிதல்</text>
+
+          <!-- Agent 3 -->
+          <rect x="678" y="102" width="195" height="82" rx="11" fill="#101a30" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="775" y="126" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">3. Money Trail Agent</text>
+          <text x="775" y="146" text-anchor="middle" fill="#e2e8f0" font-size="11">Multi-Hop L1 → L2 → L3</text>
+          <text x="775" y="164" text-anchor="middle" fill="#93a4c3" font-size="10.5">Mule Account Freeze Priority</text>
+
+          <!-- Agent 4 -->
+          <rect x="248" y="206" width="195" height="82" rx="11" fill="#101a30" stroke="#10b981" stroke-width="1.6"/>
+          <text x="345" y="230" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">4. Digital Forensics</text>
+          <text x="345" y="250" text-anchor="middle" fill="#e2e8f0" font-size="11">URL Phish • SPF/DKIM/DMARC</text>
+          <text x="345" y="268" text-anchor="middle" fill="#93a4c3" font-size="10.5">SHA-256 Sealing (BSA Sec 63)</text>
+
+          <!-- Agent 5 -->
+          <rect x="463" y="206" width="195" height="82" rx="11" fill="#101a30" stroke="#f472b6" stroke-width="1.6"/>
+          <text x="560" y="230" text-anchor="middle" fill="#f9a8d4" font-size="12" font-weight="700">5. Legal Mapping Agent</text>
+          <text x="560" y="250" text-anchor="middle" fill="#e2e8f0" font-size="11">BNS • IT Act • BNSS • BSA</text>
+          <text x="560" y="268" text-anchor="middle" fill="#93a4c3" font-size="10.5">Checklist + Action Plan</text>
+
+          <!-- Agent 6 -->
+          <rect x="678" y="206" width="195" height="82" rx="11" fill="#101a30" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="775" y="230" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">6. Report &amp; Notice Agent</text>
+          <text x="775" y="250" text-anchor="middle" fill="#e2e8f0" font-size="11">Sec 94/106 BNSS Notices</text>
+          <text x="775" y="268" text-anchor="middle" fill="#93a4c3" font-size="10.5">Sec 63 BSA Certificate Draft</text>
+
+          <!-- Internal Arrows -->
+          <line x1="443" y1="143" x2="459" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="658" y1="143" x2="674" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="443" y1="247" x2="459" y2="247" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="658" y1="247" x2="674" y2="247" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="560" y1="77" x2="560" y2="98" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Arrow Agents -> HITL -->
+          <line x1="873" y1="195" x2="917" y2="195" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrGold)"/>
+
+          <!-- HITL Officer Box -->
+          <rect x="922" y="102" width="218" height="122" rx="14" fill="rgba(245,158,11,0.14)" stroke="#fbbf24" stroke-width="2.2"/>
+          <text x="1031" y="132" text-anchor="middle" fill="#fcd34d" font-size="13.5" font-weight="800">HITL அதிகாரி ஒப்புதல்</text>
+          <text x="1031" y="155" text-anchor="middle" fill="#f8fafc" font-size="11.5">Approve &amp; Sign / Reject</text>
+          <text x="1031" y="175" text-anchor="middle" fill="#dbeafe" font-size="11">Bank • NPCI • Telecom</text>
+          <text x="1031" y="193" text-anchor="middle" fill="#dbeafe" font-size="11">Court Printable PDF Notice</text>
+
+          <!-- Storage Bar -->
+          <rect x="248" y="302" width="892" height="44" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.8"/>
+          <text x="694" y="329" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="700">SQLite WAL தரவுத்தளம் + Tamper-Evident SHA-256 Hash-Chained Audit Ledger (அனைத்து AI &amp; அதிகாரி செயல்களும் பதிவு)</text>
+        </svg>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "இங்கே ஒவ்வொரு agent-உம் ஒரு தனி Python module-ஆக இயங்குகிறது. Supervisor Orchestrator எல்லாவற்றையும் ஒருங்கிணைத்து Live SSE வழியாக UI-க்கு அனுப்புகிறது. இறுதியில் மனித அதிகாரி ஒப்புதல் அளித்தால் மட்டுமே notice அங்கீகரிக்கப்படும்; அதுவும் SHA-256 hash chain-இல் மாற்ற முடியாதபடி பதிவாகும்."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 4 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 5: AGENTS 1 & 2 ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 05 • DEEP DIVE: AGENTS 1 &amp; 2</div>
+        <h2>புகார் பகுப்பாய்வு &amp; குற்றக் கும்பல் இணைப்பு முகவர்கள்</h2>
+      </div>
+      <span class="pill-tag pill-cyan">Multilingual + Graph OSINT</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card cyan">
+          <span class="badge b-cyan" style="margin-bottom:8px;">AGENT 01</span>
+          <h3>Intake &amp; Triage Agent (புகார் வகைப்படுத்தல்)</h3>
+          <ul>
+            <li><strong>பன்மொழி புரிதல்:</strong> English, தமிழ் எழுத்துக்கள் மற்றும் Tanglish (எ.கா: <em>"task mudicha commission varum nu solli Rs. 92,000 panam anupinen"</em>) ஆகியவற்றை தானாகக் கண்டறியும்.</li>
+            <li><strong>5 குற்ற வகைகள்:</strong> UPI/Investment Fraud, Digital Arrest, Phishing/APK Malware, Job/Task Scam, SIM Swap / Account Takeover.</li>
+            <li><strong>Golden Hour Score (0–100):</strong> இழந்த தொகை + புகார் அளித்த நேரம் அடிப்படையில் <span class="badge b-red">CRITICAL</span> முதல் <span class="badge b-green">LOW</span> வரை முன்னுரிமை வழங்கும்.</li>
+            <li><strong>துல்லியமான IoC பிரித்தெடுத்தல்:</strong> Regex எல்லைப் பாதுகாப்புடன் (strict boundary) வங்கி கணக்கு எண்களைத் தொலைபேசி எண்களாகத் தவறாக எடுக்காமல் <span class="mono">UPI, BANK, IFSC, UTR, IP, URL, CRYPTO, TELEGRAM</span> பிரித்தெடுக்கும்.</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <span class="badge b-amber" style="margin-bottom:8px;">AGENT 02</span>
+          <h3>OSINT &amp; Entity Correlation Agent (கும்பல் கண்டறிதல்)</h3>
+          <ul>
+            <li><strong>Threat Intel சோதனை:</strong> பிரித்தெடுக்கப்பட்ட ஒவ்வொரு IoC-யையும் NCRP-மாதிரி <span class="mono">threat_intel</span> கண்காணிப்புப் பட்டியலுடன் ஒப்பிடும்.</li>
+            <li><strong>Cross-Case Pivoting:</strong> புதிய புகாரின் UPI ID, phone, அல்லது IP வேறு மாவட்ட பழைய வழக்குகளில் உள்ளதா என நொடியில் தேடும்.</li>
+            <li><strong>இருவழி இணைப்பு (Bidirectional Link):</strong> சென்னை புகாரையும் மதுரை புகாரையும் இணைக்கும் பொதுவான Mule கணக்கைக் கண்டறிந்து <strong>SYNDICATE ALERT</strong> எழுப்பும்.</li>
+            <li><strong>சட்டப் பரிந்துரை இணைப்பு:</strong> Syndicate உறுதிப்படுத்தப்பட்டால், <span class="mono">BNS Sec 111 / 61(2)</span> (Organised Crime / Conspiracy) பிரிவை தானாகவே பரிந்துரைக்கும்!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card emerald" style="padding:12px 16px;">
+        <h3>உதாரணம் — Tanglish புகார் (வழக்கு TNCCW-2026-0104, திருச்சி):</h3>
+        <p><span class="mono">உள்ளீடு:</span> "WhatsApp la hotel review task mudicha laabam varum nu solli Rs. 92,000 GPay panam anupinen to <strong>vijay.trades88@ybl</strong>..." →
+        <span class="mono">AI வெளியீடு:</span> <strong>Language:</strong> ta-Latn (Tanglish + EN) | <strong>Crime:</strong> Job / Task Scam | <strong>Golden Hour:</strong> ACTIVE | <strong>Cross-Case Link:</strong> சென்னை வழக்கு <span class="mono">TNCCW-2026-0101</span> உடன் இணைப்பு!</p>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "பொதுமக்கள் Tanglish-இல் புகார் கொடுத்தாலும் எங்கள் Triage Agent அதை சரியாகப் புரிந்துகொண்டு, 1 வினாடிக்குள் அது சென்னை வழக்கில் உள்ள அதே mule UPI ID-யா என்று OSINT Agent மூலம் கண்டுபிடித்து விடுகிறது."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 5 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 6: AGENTS 3 & 4 ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 06 • DEEP DIVE: AGENTS 3 &amp; 4</div>
+        <h2>பணப் பரிவர்த்தனை தடம் &amp; டிஜிட்டல் தடயவியல் முகவர்கள்</h2>
+      </div>
+      <span class="pill-tag pill-cyan">Money Trail + BSA Sec 63</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card amber">
+          <span class="badge b-amber" style="margin-bottom:8px;">AGENT 03</span>
+          <h3>Money Trail &amp; Mule Graph Agent</h3>
+          <ul>
+            <li><strong>Multi-Hop Tracing:</strong> பாதிக்கப்பட்டவர் கணக்கிலிருந்து <span class="mono">Layer 1 (Primary Mule) → Layer 2 (Consolidation Hub) → Layer 3 (Crypto P2P Exit)</span> வரை பணத்தின் ஓட்டத்தைப் பிரித்துக் காட்டும்.</li>
+            <li><strong>முறைகேடு வடிவங்கள் (Patterns):</strong> <span class="mono">MULTI_HOP_LAYERING</span>, <span class="mono">HUB_CONCENTRATION</span>, <span class="mono">CRYPTO_OFFRAMP_DETECTED</span>, <span class="mono">RAPID_3_HOP_LAUNDERING</span> ஆகியவற்றைக் கண்டறியும்.</li>
+            <li><strong>முன்னுரிமை முடக்கம் (Freeze Priority):</strong> மீட்கக்கூடிய வங்கி/UPI தொகையை (Recoverable INR) கணக்கிட்டு, எந்த கணக்கை முதலில் முடக்க வேண்டும் என வரிசைப்படுத்தும்.</li>
+          </ul>
+          <div style="margin-top:10px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="badge b-cyan">VICTIM</span> <span>→</span>
+            <span class="badge b-amber">L1: vijay.trades88@ybl</span> <span>→</span>
+            <span class="badge b-red">L2: kavin.ent@okaxis (FREEZE)</span> <span>→</span>
+            <span class="badge b-red">L3: TRX-9xMuleCluster77</span>
+          </div>
+        </div>
+
+        <div class="card emerald">
+          <span class="badge b-green" style="margin-bottom:8px;">AGENT 04</span>
+          <h3>Digital Forensics &amp; Artifact Agent</h3>
+          <ul>
+            <li><strong>URL Phishing பரிசோதனை:</strong> போலி TNEB/SBI/HDFC பெயர் பயன்பாடு, ஆபத்தான TLDs (<span class="mono">.xyz, .top, .click</span>), <span class="mono">.apk</span> மால்வேர் இணைப்பு, HTTP பாதுகாப்பின்மை, மற்றும் Shannon Entropy அளவீடு (0–99 Risk Score).</li>
+            <li><strong>SMTP Email Header ஆய்வு:</strong> <span class="mono">SPF, DKIM, DMARC</span> தோல்விகள், <span class="mono">From ≠ Reply-To</span> மற்றும் <span class="mono">Return-Path</span> ஏமாற்றுகளை உடனே கண்டறியும்.</li>
+            <li><strong>SHA-256 Chain of Custody:</strong> புகார் உரை, URL, Email Header, Transaction Log ஆகிய ஒவ்வொன்றிற்கும் தனித்தனி <strong>SHA-256 Digest</strong> உருவாக்கி <strong>Section 63 BSA 2023</strong> சான்றிதழுக்குத் தயாராக்கும்!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "நாங்கள் நேரடியாக URL மற்றும் email header-ஐப் பரிசோதித்து (உதாரணம்: <span class='mono'>tneb-ebill-kyc-update.xyz</span> → 99/100 CRITICAL_PHISHING), ஒவ்வொரு டிஜிட்டல் ஆதாரத்திற்கும் மாற்ற முடியாத SHA-256 டிஜிட்டல் முத்திரை (Seal) போடுகிறோம்."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 6 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 7: AGENTS 5 & 6 ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 07 • DEEP DIVE: AGENTS 5 &amp; 6</div>
+        <h2>சட்டப் பிரிவு பொருத்தம் &amp; தானியங்கி நோட்டீஸ் தயாரிப்பு</h2>
+      </div>
+      <span class="pill-tag">BNS • BNSS • BSA 2023 Ready</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card cyan">
+          <span class="badge b-cyan" style="margin-bottom:8px;">AGENT 05</span>
+          <h3>Legal Mapping Agent (புதிய இந்திய சட்டங்கள்)</h3>
+          <table class="styled" style="margin-top:8px;">
+            <thead><tr><th>சட்டம்</th><th>பிரிவு</th><th>பொருந்தும் குற்றம்</th></tr></thead>
+            <tbody>
+              <tr><td><strong>BNS 2023</strong></td><td class="mono">318(4), 319(2)</td><td>மோசடி, ஆள்மாறாட்டம் (UPI / Task)</td></tr>
+              <tr><td><strong>BNS 2023</strong></td><td class="mono">204, 308(2)</td><td>Digital Arrest (போலி CBI/போலீஸ்)</td></tr>
+              <tr><td><strong>BNS 2023</strong></td><td class="mono">111, 61(2)</td><td>Organised Cybercrime Syndicate</td></tr>
+              <tr><td><strong>IT Act 2000</strong></td><td class="mono">66C, 66D</td><td>அடையாளத் திருட்டு, இணைய மோசடி</td></tr>
+              <tr><td><strong>BNSS 2023</strong></td><td class="mono">94 &amp; 106</td><td>வங்கி/TSP தகவல் &amp; கணக்கு முடக்கம்</td></tr>
+              <tr><td><strong>BSA 2023</strong></td><td class="mono">63</td><td>மின்னணு ஆதாரச் சான்றிதழ் (SHA-256)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card amber">
+          <span class="badge b-amber" style="margin-bottom:8px;">AGENT 06</span>
+          <h3>Report &amp; Notice Drafting Agent (HITL Gate)</h3>
+          <ul>
+            <li><strong>1. Bank / NPCI Notice (<span class="mono">Sec 94 &amp; 106 BNSS</span>):</strong> Mule கணக்குகளின் KYC, AOF, IP Logs, மற்றும் உடனடி Debit-Freeze / Lien கோரிக்கை.</li>
+            <li><strong>2. Telecom / ISP / Registrar Notice (<span class="mono">Sec 94 BNSS</span>):</strong> போலி SIM CAF, CDR/IPDR/NAT logs, Phishing domain முடக்கம்.</li>
+            <li><strong>3. Electronic Evidence Certificate (<span class="mono">Sec 63 BSA</span>):</strong> SHA-256 Hash மதிப்புகள், சேகரித்த நேரம் (UTC), மற்றும் Custodian/Expert கையொப்பப் படிவம்.</li>
+          </ul>
+          <div style="margin-top:12px; padding:10px 12px; border-radius:9px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); font-size:12px;">
+            <strong style="color:#fca5a5;">முக்கிய பாதுகாப்பு விதி:</strong> அனைத்து நோட்டீஸ்களும் <span class="mono">PENDING_APPROVAL</span> நிலையிலேயே உருவாகும். <strong>அதிகாரி கையொப்பமிட்டு Approve செய்தால் மட்டுமே</strong> அனுப்ப / அச்சிட முடியும்!
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "பழைய CrPC Section 91 அல்லது Section 65B IT Act அல்ல — இன்றைய நீதிமன்ற நடைமுறைக்கு ஏற்ப BNSS Section 94/106 மற்றும் BSA Section 63 சான்றிதழ்களை அச்சிடக்கூடிய (Print / PDF Ready) வடிவத்தில் KAVALAN-AI தயாரிக்கிறது."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 7 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 8: LIVE DEMO SYNDICATE GRAPH ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 08 • CROSS-DISTRICT INTELLIGENCE</div>
+        <h2>நேரடி மாதிரி: 5 தமிழ்நாடு வழக்குகளில் கண்டறிந்த 2 Syndicate கும்பல்கள்</h2>
+      </div>
+      <span class="pill-tag pill-cyan">Interactive Graph Demo</span>
+    </div>
+    <div class="body">
+      <div class="grid-2" style="grid-template-columns: 1.25fr 0.95fr; align-items: stretch;">
+        <div class="card" style="background: rgba(6, 11, 22, 0.94); padding: 12px;">
+          <svg viewBox="0 0 640 365" width="100%" height="340" xmlns="http://www.w3.org/2000/svg" font-family="Nirmala UI, Consolas, sans-serif">
+            <!-- Cluster 1 Halos -->
+            <ellipse cx="220" cy="182" rx="195" ry="155" fill="rgba(239,68,68,0.06)" stroke="rgba(239,68,68,0.35)" stroke-dasharray="6,5"/>
+            <text x="220" y="42" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">CLUSTER 1: DELTA-MULE-RING-TN</text>
+
+            <!-- Cluster 2 Halo -->
+            <ellipse cx="515" cy="182" rx="112" ry="145" fill="rgba(245,158,11,0.06)" stroke="rgba(245,158,11,0.35)" stroke-dasharray="6,5"/>
+            <text x="515" y="52" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">CLUSTER 2: PHISH-KIT</text>
+
+            <!-- Edges Cluster 1 -->
+            <line x1="110" y1="110" x2="215" y2="178" stroke="#ef4444" stroke-width="2.2"/>
+            <line x1="110" y1="255" x2="215" y2="178" stroke="#ef4444" stroke-width="2.2"/>
+            <line x1="345" y1="100" x2="215" y2="178" stroke="#ef4444" stroke-width="2.2"/>
+            <line x1="110" y1="110" x2="120" y2="182" stroke="#10b981" stroke-width="1.8"/>
+            <line x1="110" y1="255" x2="120" y2="182" stroke="#10b981" stroke-width="1.8"/>
+            <line x1="110" y1="110" x2="245" y2="285" stroke="#a78bfa" stroke-width="1.8"/>
+            <line x1="110" y1="255" x2="245" y2="285" stroke="#a78bfa" stroke-width="1.8"/>
+            <line x1="110" y1="110" x2="310" y2="210" stroke="#f59e0b" stroke-width="1.6"/>
+            <line x1="360" y1="295" x2="310" y2="210" stroke="#f59e0b" stroke-width="1.6"/>
+
+            <!-- Edges Cluster 2 -->
+            <line x1="470" y1="105" x2="525" y2="185" stroke="#f472b6" stroke-width="2.2"/>
+            <line x1="470" y1="265" x2="525" y2="185" stroke="#f472b6" stroke-width="2.2"/>
+            <line x1="345" y1="100" x2="525" y2="185" stroke="#f472b6" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+            <!-- Case Nodes -->
+            <circle cx="110" cy="110" r="28" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+            <text x="110" y="106" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">0101</text>
+            <text x="110" y="120" text-anchor="middle" fill="#e0f2fe" font-size="7.6">சென்னை</text>
+
+            <circle cx="110" cy="255" r="28" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+            <text x="110" y="251" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">0103</text>
+            <text x="110" y="265" text-anchor="middle" fill="#e0f2fe" font-size="8.2">மதுரை</text>
+
+            <circle cx="345" cy="100" r="27" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+            <text x="345" y="96" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">0102</text>
+            <text x="345" y="110" text-anchor="middle" fill="#e0f2fe" font-size="8.2">கோவை</text>
+
+            <circle cx="360" cy="295" r="27" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+            <text x="360" y="291" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">0104</text>
+            <text x="360" y="305" text-anchor="middle" fill="#e0f2fe" font-size="7.8">திருச்சி</text>
+
+            <circle cx="470" cy="265" r="27" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+            <text x="470" y="261" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">0105</text>
+            <text x="470" y="275" text-anchor="middle" fill="#e0f2fe" font-size="8.2">சேலம்</text>
+
+            <!-- Hub Nodes -->
+            <circle cx="215" cy="178" r="18" fill="#f59e0b" stroke="#ef4444" stroke-width="4"/>
+            <rect x="163" y="201" width="104" height="16" rx="4" fill="rgba(6,11,22,0.88)"/>
+            <text x="215" y="212" text-anchor="middle" fill="#fef08a" font-size="9.5" font-weight="700">kavin.ent@okaxis</text>
+
+            <circle cx="120" cy="182" r="13" fill="#10b981" stroke="#ef4444" stroke-width="3"/>
+            <text x="58" y="185" text-anchor="middle" fill="#6ee7b7" font-size="8.8">+91-90000-00109</text>
+
+            <circle cx="245" cy="285" r="13" fill="#a78bfa" stroke="#ef4444" stroke-width="3"/>
+            <text x="245" y="313" text-anchor="middle" fill="#ddd6fe" font-size="8.8">TRX-9xMuleCluster77</text>
+
+            <circle cx="310" cy="210" r="11" fill="#f59e0b" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="310" y="232" text-anchor="middle" fill="#fde68a" font-size="8.5">vijay.trades88@ybl</text>
+
+            <circle cx="525" cy="185" r="16" fill="#f472b6" stroke="#ef4444" stroke-width="3.5"/>
+            <rect x="480" y="206" width="90" height="29" rx="5" fill="rgba(6,11,22,0.9)"/>
+            <text x="525" y="218" text-anchor="middle" fill="#fbcfe8" font-size="9.2" font-weight="700">198.51.100.42</text>
+            <text x="525" y="231" text-anchor="middle" fill="#93a4c3" font-size="7.8">(RFC-5737 Test IP)</text>
+          </svg>
+        </div>
+
+        <div class="card cyan" style="display:flex; flex-direction:column; gap:10px;">
+          <h3>மாதிரி தரவுத்தள முடிவுகள்</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="stat-box" style="padding:9px;"><div class="num" style="font-size:22px;">5</div><div class="lbl">மாவட்ட வழக்குகள்</div></div>
+            <div class="stat-box red" style="padding:9px;"><div class="num" style="font-size:22px;">8</div><div class="lbl">Syndicate Hubs</div></div>
+            <div class="stat-box green" style="padding:9px;"><div class="num" style="font-size:22px;">16</div><div class="lbl">SHA-256 ஆதாரங்கள்</div></div>
+            <div class="stat-box gold" style="padding:9px;"><div class="num" style="font-size:22px;">14</div><div class="lbl">HITL நோட்டீஸ்</div></div>
+          </div>
+          <ul style="margin-top:4px;">
+            <li><strong>சென்னை (0101), கோவை (0102), மதுரை (0103)</strong> — மூன்று வெவ்வேறு வழக்குகளும் <span class="mono">kavin.ent@okaxis</span> என்ற ஒரே Mule Hub-இல் இணைகின்றன!</li>
+            <li><strong>கோவை (0102) &amp; சேலம் (0105)</strong> — இரண்டும் ஒரே Phishing IP <span class="mono">198.51.100.42</span> மற்றும் <span class="mono">SBIN0009999</span> கணக்கைப் பகிர்கின்றன.</li>
+            <li><strong>திருச்சி (0104 - Tanglish)</strong> — <span class="mono">vijay.trades88@ybl</span> வழியாக சென்னையுடன் இணைகிறது!</li>
+          </ul>
+          <p style="font-size:10.5px; color:#93a4c3; margin-top:auto;">*பாதுகாப்புக் குறிப்பு: அனைத்து கணக்குகள், எண்கள் மற்றும் RFC-5737 IP முகவரிகளும் 100% செயற்கை (Synthetic) Demo தரவுகளே.</p>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "தனித்தனியாகப் பார்த்தால் இவை 5 சாதாரண புகார்கள். ஆனால் KAVALAN-AI Syndicate Graph இவற்றை இணைத்தவுடன், ₹21.94 லட்சம் மதிப்பிலான 2 பெரிய குற்றக் கும்பல்கள் (Organized Rings) உடனடியாக வெளிச்சத்திற்கு வருகின்றன."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 8 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 9: INNOVATIONS ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 09 • KEY DIFFERENTIATORS</div>
+        <h2>KAVALAN-AI ஏன் தனித்து நிற்கிறது? (6 முக்கிய புதுமைகள்)</h2>
+      </div>
+      <span class="pill-tag">Winning Edge</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card emerald">
+          <h3>1. Zero Data Leakage (Offline First)</h3>
+          <p>காவல்துறையின் ரகசிய புகார் விவரங்கள் வெளிநாட்டு Cloud API-களுக்குப் போகாமல் <strong>100% உள்ளூரிலேயே (On-Premise)</strong> இயங்கும். தேவைப்பட்டால் மட்டும் பாதுகாப்பாக <span class="mono">GEMINI_API_KEY</span> இணைக்கலாம்.</p>
+        </div>
+        <div class="card cyan">
+          <h3>2. Explainable Live AI (SSE Trace)</h3>
+          <p>AI ஒரு "Black Box" போல முடிவெடுக்காது. 6 முகவர்களின் <strong>சிந்தனை, Tool அழைப்பு, Confidence %</strong> மற்றும் எடுத்த நேரம் ஆகிய அனைத்தையும் நேரலையில் (SSE Stream) பார்க்கலாம்.</p>
+        </div>
+        <div class="card amber">
+          <h3>3. தமிழ் + Tanglish ஆதரவு</h3>
+          <p>தமிழ்நாட்டு காவல் நிலையங்களின் உண்மையான தேவையைக் கருத்தில் கொண்டு English, தமிழ் மற்றும் Tanglish புகார்களைச் சரியாக வகைப்படுத்தும் திறன்.</p>
+        </div>
+        <div class="card purple">
+          <h3>4. Hash-Chained Audit Ledger</h3>
+          <p>ஒவ்வொரு AI செயலும், அதிகாரி Approve/Reject செய்த பதிவும் <strong>SHA-256 prev_hash சங்கிலியில்</strong> இணைக்கப்படுகிறது — யாராவது DB-ஐ மாற்ற முயன்றால் உடனே <span class="badge b-red">TAMPER ALERT</span> காட்டும்!</p>
+        </div>
+        <div class="card red">
+          <h3>5. புதிய இந்திய சட்ட இணக்கம்</h3>
+          <p>பழைய IPC/CrPC அல்ல — <strong>BNS 2023, BNSS 2023, BSA 2023</strong> மற்றும் <strong>IT Act 2000</strong> பிரிவுகளைத் துல்லியமாகப் பொருத்தும் அறிவுத் தளம் (Legal Knowledge Base).</p>
+        </div>
+        <div class="card cyan">
+          <h3>6. பொறுப்புணர்வு (HITL Governance)</h3>
+          <p>AI தவறாக எந்த வங்கி கணக்கையும் முடக்காது. அனைத்து சட்ட நோட்டீஸ்களும் <strong>அதிகாரியின் சரிபார்ப்பு &amp; கையொப்பத்திற்குப்</strong> பின்னரே அங்கீகரிக்கப்படும்.</p>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "காவல்துறைக்குத் தேவையான மிக முக்கியமான இரண்டு விஷயங்கள் — தரவுப் பாதுகாப்பு (Data Privacy) மற்றும் நீதிமன்ற நம்பகத்தன்மை (Court Admissibility). Offline Architecture + Tamper-Evident Audit Chain மூலம் இரண்டையும் உறுதி செய்கிறோம்."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 9 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 10: TECH STACK & ROADMAP ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 10 • TECH STACK &amp; SCALABILITY</div>
+        <h2>தொழில்நுட்ப அடுக்கு &amp; எதிர்கால விரிவாக்கத் திட்டம்</h2>
+      </div>
+      <span class="pill-tag pill-cyan">Prototype → State-Wide</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card cyan">
+          <h3>தற்போதைய Hackathon Prototype Stack</h3>
+          <ul>
+            <li><strong>Backend:</strong> Python 3.14 (Zero-Dependency <span class="mono">ThreadingHTTPServer</span>, REST API + Live SSE Streaming)</li>
+            <li><strong>Multi-Agent Engine:</strong> Modular Supervisor + 6 Specialized Agent Python Modules (<span class="mono">agents/</span>)</li>
+            <li><strong>Database &amp; Security:</strong> SQLite WAL Mode + SHA-256 Hash-Chained Audit Ledger</li>
+            <li><strong>Digital Forensics:</strong> Custom Phishing Heuristic Engine, Entropy Analyzer, SMTP Header Parser</li>
+            <li><strong>Frontend UI:</strong> Tactical Dark Cyber Command Center (HTML5 / CSS3 / Vanilla JS + Interactive Canvas Force-Graph)</li>
+            <li><strong>AI Copilot:</strong> Local Graph-Grounded Copilot + Optional Live Gemini REST Adapter</li>
+          </ul>
+        </div>
+        <div class="card emerald">
+          <h3>Tamil Nadu Cyber Crime Wing Production Roadmap</h3>
+          <ul>
+            <li><strong>கட்டம் 1 (Integration):</strong> 1930 / NCRP Portal &amp; CCTNS புகார் API-களுடன் நேரடி இணைப்பு.</li>
+            <li><strong>கட்டம் 2 (Scale DB):</strong> SQLite → <strong>PostgreSQL + Neo4j Graph DB</strong> (லட்சக்கணக்கான வழக்குகளுக்கும் வேகமான Syndicate Search).</li>
+            <li><strong>கட்டம் 3 (On-Premise AI):</strong> தமிழ் OCR (Handwritten FIR / WhatsApp Screenshots) + Whisper Voice-to-Text + உள்ளூர் LLM Server.</li>
+            <li><strong>கட்டம் 4 (Live Forensics):</strong> NPCI, Bank Nodal Portals, CERT-In, FIU-IND VASP Crypto Tracing &amp; CDR/IPDR Tower Dump பகுப்பாய்வு.</li>
+            <li><strong>கட்டம் 5 (Role-Based Security):</strong> RBAC, Digital Signature (DSC / eSign), &amp; District-Level Command Dashboards.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "இந்த prototype எந்த installation error-உம் இன்றி <span class="mono">python app.py</span> என்ற ஒரே command-இல் உடனடியாக இயங்கும். ஆனால் இதை மாநில அளவிலான Cyber Crime Wing-க்கு Neo4j + NCRP API + Tamil OCR மூலம் எளிதாக விரிவாக்கம் செய்ய முடியும்."
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 10 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 11: IMPACT ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 11 • MEASURABLE IMPACT</div>
+        <h2>எதிர்பார்க்கப்படும் தாக்கம்: முன்பு vs KAVALAN-AI உடன்</h2>
+      </div>
+      <span class="pill-tag">Golden Hour Impact</span>
+    </div>
+    <div class="body">
+      <div class="card">
+        <table class="styled">
+          <thead>
+            <tr>
+              <th style="width:24%;">விசாரணைப் படிநிலை</th>
+              <th style="width:36%;">தற்போதைய கையேடு முறை (Before)</th>
+              <th style="width:40%;">KAVALAN-AI உடன் (After)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>புகார் பிரித்தெடுத்தல் &amp; Triage</strong></td>
+              <td class="bad">1–2 மணி நேரம் (Manual வாசிப்பு &amp; IoC குறிப்பு)</td>
+              <td class="good">&lt; 10 வினாடிகளில் தானியங்கி வகைப்பாடு + Golden Hour Alert</td>
+            </tr>
+            <tr>
+              <td><strong>மாவட்ட Syndicate கண்டறிதல்</strong></td>
+              <td class="bad">தனித்தனி கோப்புகள் — பெரும்பாலும் தொடர்பு தெரிவதில்லை</td>
+              <td class="good">நொடியில் Cross-Case Graph &amp; Shared Mule Hub எச்சரிக்கை</td>
+            </tr>
+            <tr>
+              <td><strong>Sec 94 BNSS Freeze Notice</strong></td>
+              <td class="bad">2–3 மணி நேரம் தட்டச்சு &amp; சரிபார்ப்பு தாமதம்</td>
+              <td class="good">உடனடி வரைவு (Draft Ready) → அதிகாரி ஒப்புதலுடன் அச்சிடலாம்</td>
+            </tr>
+            <tr>
+              <td><strong>தமிழ் / Tanglish புகார்கள்</strong></td>
+              <td class="bad">ஆங்கிலக் கருவிகளால் புரிந்துகொள்ள முடியாது</td>
+              <td class="good">English, தமிழ், Tanglish மூன்றையும் ஆதரிக்கிறது</td>
+            </tr>
+            <tr>
+              <td><strong>நீதிமன்ற ஆதாரத் தகுதி</strong></td>
+              <td class="bad">SHA-256 / Sec 63 BSA சான்றிதழ் தாமதம்</td>
+              <td class="good">ஒவ்வொரு ஆதாரமும் உடனே SHA-256 முத்திரையிடப்படும்</td>
+            </tr>
+            <tr>
+              <td><strong>கண்காணிப்பு &amp; பாதுகாப்பு</strong></td>
+              <td class="bad">திருத்தப்பட்டால் தடம் அறிவது கடினம்</td>
+              <td class="good">Tamper-Evident Hash-Chained Audit Ledger (100% வெளிப்படையானது)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-box gold"><div class="num">~95%</div><div class="lbl">Triage &amp; Notice வரைவு நேரச் சேமிப்பு</div></div>
+        <div class="stat-box green"><div class="num">அதிக மீட்பு</div><div class="lbl">Golden Hour-இல் விரைவான Freeze நடவடிக்கை</div></div>
+        <div class="stat-box"><div class="num">மாநில அளவில்</div><div class="lbl">Syndicate கும்பல்களை ஒன்றிணைத்து ஒடுக்கலாம்</div></div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>பேச்சாளர் குறிப்பு:</strong> "ஒரு காவல் நிலையத்தில் ஒரு நாளைக்கு 10 புகார்கள் வந்தாலும், அதிகாரிக்கு 15+ மணி நேர காகித வேலை மிச்சமாகும் — அந்த நேரத்தை உண்மையான புலனாய்விலும் குற்றவாளிகளைப் பிடிப்பதிலும் பயன்படுத்தலாம்!"
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026</span><span>பக்கம் 11 / 12</span></div>
+  </section>
+
+  <!-- ================= SLIDE 12: DEMO & CONCLUSION ================= -->
+  <section class="slide">
+    <div class="slide-top-bar"></div>
+    <div class="header">
+      <div>
+        <div class="kicker">SLIDE 12 • LIVE DEMO FLOW &amp; CONCLUSION</div>
+        <h2>2-நிமிட நேரடி Demo திட்டம் &amp; முடிவுரை</h2>
+      </div>
+      <span class="pill-tag">Thank You • வணக்கம்</span>
+    </div>
+    <div class="body">
+      <div class="step-row">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Command Center</h4>
+          <p>Golden Hour எண்ணிக்கை, Syndicate Hub Alerts, மற்றும் <strong>Audit Chain: INTACT</strong> நிலையினைக் காண்பித்தல்.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Syndicate Graph</h4>
+          <p>5 தமிழ்நாடு மாவட்ட வழக்குகளை இணைக்கும் <span class="mono">kavin.ent@okaxis</span> &amp; <span class="mono">198.51.100.42</span> Hubs-ஐ நேரலையில் இழுத்துக் காட்டுதல்.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Tanglish Intake</h4>
+          <p>ஒரே கிளிக்கில் <strong>Tanglish Scam</strong> ஏற்றி, 6 AI முகவர்கள் <strong>Live SSE Stream</strong> வழியாக இயங்குவதைக் காட்டுதல்.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>HITL Approval</h4>
+          <p><strong>Sec 94 BNSS</strong> Bank Freeze நோட்டீஸை அதிகாரி பெயருடன் <strong>Approve &amp; Sign</strong> செய்து PDF Preview காட்டுதல்.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <h4>Forensics &amp; Audit</h4>
+          <p>URL/SMTP பரிசோதகர் மற்றும் மாற்ற முடியாத <strong>SHA-256 Audit Ledger</strong> சரிபார்ப்பைக் காண்பித்தல்.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:6px;">
+        <div class="card emerald">
+          <h3>நீதிபதிகள் கேட்கக்கூடிய கேள்விகள் (Q&amp;A தயார்நிலை)</h3>
+          <ul>
+            <li><strong>Q:</strong> AI தவறாக ஒரு கணக்கை முடக்கினால்? → <strong>A:</strong> HITL Gate இருப்பதால் அதிகாரி ஒப்புதல் இல்லாமல் எந்த நோட்டீஸும் அனுப்பப்படாது.</li>
+            <li><strong>Q:</strong> ரகசிய போலீஸ் தரவு பாதுகாப்பா? → <strong>A:</strong> 100% Offline உள்ளூரிலேயே இயங்கும்; External API கட்டாயமில்லை.</li>
+            <li><strong>Q:</strong> புது வழக்குகளை இணைக்குமா? → <strong>A:</strong> ஆம்! புதிய புகார் சேர்க்கப்பட்ட உடனே OSINT Agent பழைய வழக்குகளுடன் ஒப்பிடும்.</li>
+          </ul>
+        </div>
+        <div class="card amber" style="display:flex; flex-direction:column; justify-content:center; text-align:center;">
+          <h3 style="font-size:21px; color:#fcd34d; margin-bottom:8px;">நன்றி! (Thank You)</h3>
+          <p style="font-size:14.5px; color:#f8fafc; font-weight:700; margin-bottom:8px;">KAVALAN-AI — காவல்துறையின் வேகத்தை உயர்த்தும் AI துணைவன்</p>
+          <p style="font-size:12.5px; color:#cbd5e1;">
+            <strong>தலைப்பு:</strong> Agentic AI for Cybercrime Investigation<br/>
+            <strong>நடத்துபவர்:</strong> Cyber Crime Wing, Tamil Nadu Police<br/>
+            <strong>இயக்கு கட்டளை:</strong> <span class="mono">python app.py</span> → <span class="mono">http://127.0.0.1:8000</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="speaker-note">
+        <strong>சமர்ப்பிப்பு நினைவூட்டல்:</strong> சுருக்கம் (Abstract) சமர்ப்பிக்க வேண்டிய கடைசி நாள் <strong>27 டிசம்பர் 2026</strong> (<span class="mono">HACKATHON_ABSTRACT.md</span> கோப்பு ஏற்கனவே தயாராக உள்ளது!). Registration: <span class="mono">https://bit.ly/TNPOLICEHACKATHON2026</span>
+      </div>
+    </div>
+    <div class="footer"><span>KAVALAN-AI • TN Police Hackathon 2026 • தமிழ் Presentation</span><span>பக்கம் 12 / 12</span></div>
+  </section>
+
+</body>
+</html>
